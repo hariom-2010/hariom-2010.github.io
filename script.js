@@ -94,7 +94,7 @@ window.addEventListener('keydown', (e) => {
     handleEquals();
     e.preventDefault();
     return;
-  }
+  }                             
   if(e.key === 'Backspace'){
     deleteLast();
     e.preventDefault();
