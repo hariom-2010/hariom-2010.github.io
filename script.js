@@ -655,3 +655,109 @@
   });
   populateUnits();
 })();
+
+// App Shell, Animated Splash Screen, Mobile Drawer & Responsive Canvases
+(() => {
+  const $ = id => document.getElementById(id);
+  const splash = $('splashScreen');
+  const skipBtn = $('skipSplashBtn');
+  const replayBtn = $('replayIntroBtn');
+  const menuBtn = $('mobileMenuBtn');
+  const sidebar = $('appSidebar');
+  const backdrop = $('sidebarBackdrop');
+  const activeTitle = $('activeModuleTitle');
+  let splashTimer = null;
+
+  function hideSplash() {
+    if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+    if (splash) splash.classList.add('splash-hide');
+  }
+
+  function showSplash() {
+    if (!splash) return;
+    if (splashTimer) clearTimeout(splashTimer);
+    splash.classList.remove('splash-hide');
+    splash.classList.add('replaying');
+    // Force animation restart for bg reveal, logo, text & progress bar
+    void splash.offsetWidth;
+    splash.querySelectorAll('.splash-bg-reveal, .splash-logo-wrap, .splash-title, .splash-subtitle, .splash-credit, .splash-progress-bar').forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    });
+    splash.classList.remove('replaying');
+    splashTimer = setTimeout(hideSplash, 3400);
+  }
+
+  if (splash) {
+    splashTimer = setTimeout(hideSplash, 3400);
+    if (skipBtn) skipBtn.addEventListener('click', hideSplash);
+    if (replayBtn) replayBtn.addEventListener('click', showSplash);
+  }
+
+  function setDrawerOpen(open) {
+    if (!sidebar || !backdrop || !menuBtn) return;
+    sidebar.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      setDrawerOpen(!sidebar.classList.contains('open'));
+    });
+  }
+  if (backdrop) backdrop.addEventListener('click', () => setDrawerOpen(false));
+
+  function resizeAndRedrawCanvases() {
+    ['graphCanvas', 'dataCanvas', 'mapCanvas'].forEach(id => {
+      const c = $(id);
+      if (!c) return;
+      const parent = c.parentElement;
+      if (!parent || parent.offsetParent === null) return;
+      const w = Math.max(320, Math.floor(parent.clientWidth - 28));
+      const h = id === 'graphCanvas'
+        ? Math.max(280, Math.min(480, Math.round(w * 0.46)))
+        : Math.max(260, Math.min(420, Math.round(w * 0.42)));
+      if (c.width !== w || c.height !== h) {
+        c.width = w;
+        c.height = h;
+      }
+    });
+    const gp = $('graphPanel');
+    if (gp && !gp.hidden) {
+      const fg = $('funcGraph');
+      if (fg && !fg.hidden && $('plotGraphBtn')) $('plotGraphBtn').click();
+      const dp = $('dataPlot');
+      if (dp && !dp.hidden && $('plotDataBtn')) $('plotDataBtn').click();
+    }
+    const mp = $('mapPanel');
+    if (mp && !mp.hidden) {
+      // Trigger map redraw cleanly
+      if ($('addCityBtn')) {
+        const sel = $('cityPreset');
+        if (sel && sel.value === '') $('addCityBtn').click();
+      }
+    }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (activeTitle && btn.dataset.title) {
+        activeTitle.textContent = btn.dataset.title;
+      }
+      setDrawerOpen(false);
+      setTimeout(resizeAndRedrawCanvases, 60);
+    });
+  });
+
+  document.querySelectorAll('.sub-tab').forEach(btn => {
+    btn.addEventListener('click', () => setTimeout(resizeAndRedrawCanvases, 60));
+  });
+
+  let resizeRaf = null;
+  window.addEventListener('resize', () => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(resizeAndRedrawCanvases);
+  });
+})();
