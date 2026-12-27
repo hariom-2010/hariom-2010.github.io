@@ -3,67 +3,168 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Simple Calculator</title>
+  <title>Hariom Multi-Function Calculator</title>
   <link rel="stylesheet" href="styles.css" />
-  <link rel="manifest" href="manifest.json">
-
-<meta name="theme-color" content="#2196F3">
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2196F3" />
 </head>
 <body>
-  <main class="calculator">
-    <input class="display" type="text" value="0" readonly aria-label="Calculator display" />
+  <div class="app-wrapper">
+    <main class="calculator" aria-label="Multi-Function Calculator">
+      <div class="calc-header">
+        <span class="calc-title">Multi-Function Calculator</span>
+        <div class="mode-badges">
+          <span class="memory-badge" id="memoryBadge" hidden>M</span>
+          <button class="angle-toggle" id="angleToggle" type="button" title="Toggle Degrees / Radians">DEG</button>
+        </div>
+      </div>
 
-    <div class="keys">
-      <button class="btn action" data-action="clear">C</button>
-      <button class="btn action" data-action="plus-minus">±</button>
-      <button class="btn action" data-action="percent">%</button>
-      <button class="btn operator" data-value="÷">÷</button>
+      <nav class="mode-tabs" role="tablist" aria-label="Calculator modes">
+        <button class="tab-btn active" type="button" data-tab="standard" role="tab" aria-selected="true">Standard</button>
+        <button class="tab-btn" type="button" data-tab="scientific" role="tab" aria-selected="false">Scientific</button>
+        <button class="tab-btn" type="button" data-tab="converter" role="tab" aria-selected="false">Units</button>
+        <button class="tab-btn" type="button" data-tab="history" role="tab" aria-selected="false">History</button>
+      </nav>
 
-      <button class="btn" data-value="7">7</button>
-      <button class="btn" data-value="8">8</button>
-      <button class="btn" data-value="9">9</button>
-      <button class="btn operator" data-value="×">×</button>
+      <section class="calc-panel" id="calcPanel">
+        <div class="display-wrap">
+          <div class="expression-line" id="expressionLine" aria-live="polite"></div>
+          <input class="display" id="display" type="text" value="0" readonly aria-label="Calculator display" />
+        </div>
 
-      <button class="btn" data-value="4">4</button>
-      <button class="btn" data-value="5">5</button>
-      <button class="btn" data-value="6">6</button>
-      <button class="btn operator" data-value="-">−</button>
+        <div class="memory-row" aria-label="Memory controls">
+          <button class="mem-btn" type="button" data-mem="MC" title="Memory Clear">MC</button>
+          <button class="mem-btn" type="button" data-mem="MR" title="Memory Recall">MR</button>
+          <button class="mem-btn" type="button" data-mem="M+" title="Memory Add">M+</button>
+          <button class="mem-btn" type="button" data-mem="M-" title="Memory Subtract">M−</button>
+          <button class="mem-btn" type="button" data-mem="MS" title="Memory Store">MS</button>
+        </div>
 
-      <button class="btn" data-value="1">1</button>
-      <button class="btn" data-value="2">2</button>
-      <button class="btn" data-value="3">3</button>
-      <button class="btn operator" data-value="+">+</button>
+        <div class="sci-keys" id="sciKeys" hidden>
+          <button class="btn func" type="button" data-func="sin(">sin</button>
+          <button class="btn func" type="button" data-func="cos(">cos</button>
+          <button class="btn func" type="button" data-func="tan(">tan</button>
+          <button class="btn func" type="button" data-func="log(">log</button>
+          <button class="btn func" type="button" data-func="ln(">ln</button>
 
-      <button class="btn wide" data-value="0">0</button>
-      <button class="btn" data-value=".">.</button>
-      <button class="btn action" data-action="delete">⌫</button>
-      <button class="btn equals" data-action="equals">=</button>
+          <button class="btn func" type="button" data-func="asin(">sin⁻¹</button>
+          <button class="btn func" type="button" data-func="acos(">cos⁻¹</button>
+          <button class="btn func" type="button" data-func="atan(">tan⁻¹</button>
+          <button class="btn func" type="button" data-func="sqrt(">√</button>
+          <button class="btn func" type="button" data-func="cbrt(">∛</button>
 
-</div> <!-- keys close -->
+          <button class="btn func" type="button" data-action="square">x²</button>
+          <button class="btn func" type="button" data-action="cube">x³</button>
+          <button class="btn func" type="button" data-value="^">xʸ</button>
+          <button class="btn func" type="button" data-action="pow10">10ˣ</button>
+          <button class="btn func" type="button" data-action="exp">eˣ</button>
 
-</div> <!-- calculator close --> 
+          <button class="btn func" type="button" data-value="(">(</button>
+          <button class="btn func" type="button" data-value=")">)</button>
+          <button class="btn func" type="button" data-action="reciprocal">1/x</button>
+          <button class="btn func" type="button" data-action="factorial">n!</button>
+          <button class="btn func" type="button" data-action="abs">|x|</button>
 
+          <button class="btn func" type="button" data-value="π">π</button>
+          <button class="btn func" type="button" data-value="e">e</button>
+          <button class="btn func" type="button" data-action="ans">Ans</button>
+          <button class="btn func" type="button" data-action="rand">Rand</button>
+          <button class="btn func" type="button" data-value="mod">mod</button>
+        </div>
 
-<footer class="founder-footer">
-    <p>DEVELOPED by <span class="hariom">HARIOM NARAYAN</span></p>
-    <p>CO-DEVELOPER <span class="adarsh">ADARSH NARAYAN</span></p>
-  
-</footer>
-    <script src="script.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/service-worker.js")
-  .then(function(){
-    console.log("Service Worker Registered");
-  })
-  .catch(function(error){
-    console.log("Service Worker Failed", error);
-  });
-}
-</script>
+        <div class="keys">
+          <button class="btn action" type="button" data-action="clear">C</button>
+          <button class="btn action" type="button" data-action="plus-minus">±</button>
+          <button class="btn action" type="button" data-action="percent">%</button>
+          <button class="btn operator" type="button" data-value="÷">÷</button>
 
+          <button class="btn" type="button" data-value="7">7</button>
+          <button class="btn" type="button" data-value="8">8</button>
+          <button class="btn" type="button" data-value="9">9</button>
+          <button class="btn operator" type="button" data-value="×">×</button>
 
+          <button class="btn" type="button" data-value="4">4</button>
+          <button class="btn" type="button" data-value="5">5</button>
+          <button class="btn" type="button" data-value="6">6</button>
+          <button class="btn operator" type="button" data-value="−">−</button>
+
+          <button class="btn" type="button" data-value="1">1</button>
+          <button class="btn" type="button" data-value="2">2</button>
+          <button class="btn" type="button" data-value="3">3</button>
+          <button class="btn operator" type="button" data-value="+">+</button>
+
+          <button class="btn" type="button" data-value="0">0</button>
+          <button class="btn" type="button" data-value=".">.</button>
+          <button class="btn action" type="button" data-action="delete">⌫</button>
+          <button class="btn equals" type="button" data-action="equals">=</button>
+        </div>
+      </section>
+
+      <section class="converter-panel" id="converterPanel" hidden>
+        <div class="conv-group">
+          <label for="convCategory">Category</label>
+          <select id="convCategory">
+            <option value="length">Length</option>
+            <option value="weight">Weight / Mass</option>
+            <option value="temperature">Temperature</option>
+            <option value="data">Data Storage</option>
+            <option value="time">Time</option>
+          </select>
+        </div>
+        <div class="conv-row">
+          <div class="conv-field">
+            <label for="convValue">Value</label>
+            <input id="convValue" type="number" step="any" value="1" />
+          </div>
+          <div class="conv-field">
+            <label for="convFrom">From</label>
+            <select id="convFrom"></select>
+          </div>
+        </div>
+        <div class="conv-swap-row">
+          <button class="swap-btn" id="convSwap" type="button">⇅ Swap Units</button>
+        </div>
+        <div class="conv-row">
+          <div class="conv-field">
+            <label for="convResult">Result</label>
+            <input id="convResult" type="text" readonly value="0" />
+          </div>
+          <div class="conv-field">
+            <label for="convTo">To</label>
+            <select id="convTo"></select>
+          </div>
+        </div>
+        <button class="use-result-btn" id="useConvResult" type="button">Send Result to Calculator</button>
+      </section>
+
+      <section class="history-panel" id="historyPanel" hidden>
+        <div class="history-header">
+          <span>Calculation History</span>
+          <button class="clear-history-btn" id="clearHistoryBtn" type="button">Clear</button>
+        </div>
+        <ul class="history-list" id="historyList">
+          <li class="history-empty">No calculations yet.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="founder-footer">
+      <p>DEVELOPED by <span class="hariom">HARIOM NARAYAN</span></p>
+      <p>CO-DEVELOPER <span class="adarsh">ADARSH NARAYAN</span></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/service-worker.js")
+        .then(function () {
+          console.log("Service Worker Registered");
+        })
+        .catch(function (error) {
+          console.log("Service Worker Failed", error);
+        });
+    }
+  </script>
 </body>
 </html>
-
-
